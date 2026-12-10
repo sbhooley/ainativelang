@@ -1154,6 +1154,98 @@
       ],
       "tier": "core"
     },
+    "floo": {
+      "description": "Floo isolated code-execution sandboxes via the floo-sandbox Python SDK (sandbox create/exec/run, workspace files, terminate; app lookup)",
+      "privilege_tier": "network",
+      "destructive": true,
+      "network_facing": true,
+      "sandbox_safe": false,
+      "targets": {
+        "app_lookup": {
+          "args": [
+            "app_name?",
+            "create_if_missing?"
+          ],
+          "returns": "{ok, app, app_id, error?}",
+          "pure": false
+        },
+        "sandbox_create": {
+          "args": [
+            "app_name?",
+            "timeout_s?"
+          ],
+          "returns": "{ok, sandbox_id, app, error?}",
+          "pure": false
+        },
+        "sandbox_exec": {
+          "args": [
+            "sandbox_id",
+            "command..."
+          ],
+          "returns": "{ok, stdout, stderr, returncode, sandbox_id, error?}",
+          "pure": false
+        },
+        "sandbox_run": {
+          "args": [
+            "command..."
+          ],
+          "returns": "{ok, stdout, stderr, returncode, sandbox_id, error?}",
+          "pure": false
+        },
+        "sandbox_write_file": {
+          "args": [
+            "sandbox_id",
+            "path",
+            "content"
+          ],
+          "returns": "{ok, sandbox_id, path, error?}",
+          "pure": false
+        },
+        "sandbox_read_file": {
+          "args": [
+            "sandbox_id",
+            "path"
+          ],
+          "returns": "{ok, data:{content}, error?}",
+          "pure": false
+        },
+        "sandbox_list_files": {
+          "args": [
+            "sandbox_id",
+            "path?"
+          ],
+          "returns": "{ok, data:[{name,path,size}], error?}",
+          "pure": false
+        },
+        "sandbox_list": {
+          "args": [],
+          "returns": "{ok, sandbox_ids, error?}",
+          "pure": false
+        },
+        "sandbox_terminate": {
+          "args": [
+            "sandbox_id"
+          ],
+          "returns": "{ok, sandbox_id, terminated, error?}",
+          "pure": false
+        }
+      },
+      "config": {
+        "api_key_env": "FLOO_KEY (fallback: FLOO_API_KEY, the floo-sandbox SDK's own variable)",
+        "org_id_env": "FLOO_ORG_ID (personal keys only)",
+        "app_env": "AINL_FLOO_APP",
+        "timeout_s": 300,
+        "allow_write": false,
+        "allow_apps": []
+      },
+      "rules": [
+        "requires the floo-sandbox SDK: pip install floo-sandbox",
+        "mutating operations, including sandbox_exec and sandbox_run, require allow_write=true",
+        "app allowlist is enforced when configured",
+        "sandbox_run is one-shot: it creates a sandbox, runs one command, and terminates it"
+      ],
+      "tier": "core"
+    },
     "pggraph": {
       "description": "Evokoa pgGraph extension — graph search, traversal, and paths via graph.* SQL (Postgres-backed)",
       "privilege_tier": "network",
