@@ -164,7 +164,7 @@ Complete reference for all 43 adapters available in AI_Native_Lang.
 - **Config:** `LANGCHAIN_TOOL_PATH` (Python module path)
 - **Network:** Depends on tool | **Side Effects:** Depends on tool
 
-## Execution & Process (4)
+## Execution & Process (5)
 
 ### ext
 **Extensions/subprocess** - Execute shell commands
@@ -181,6 +181,13 @@ Complete reference for all 43 adapters available in AI_Native_Lang.
 **Executor bridge** - Cross-runtime communication
 - **Targets:** send, receive, status
 - **Network:** Depends on transport | **Side Effects:** IPC/RPC calls
+
+### floo
+**Floo sandboxes** - Isolated code execution via the `floo-sandbox` Python SDK; sandbox files live in a workspace and a micro-VM attaches while a command runs
+- **Targets:** app_lookup, sandbox_create, sandbox_exec, sandbox_run, sandbox_write_file, sandbox_read_file, sandbox_list_files, sandbox_list, sandbox_terminate
+- **Example:** `R floo.sandbox_run "python3" "-c" "print(1 + 1)" ->result`
+- **Config:** `FLOO_KEY` (or the SDK's `FLOO_API_KEY`; `FLOO_ORG_ID` for personal keys), `AINL_FLOO_APP`; requires `pip install floo-sandbox` and `allow_write=true` for exec/write verbs
+- **Network:** Yes | **Side Effects:** Creates sandboxes, runs commands, writes sandbox files
 
 ### worker
 **Background workers** - Async task execution
